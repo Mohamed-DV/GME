@@ -292,9 +292,8 @@ const updateListing = async (req, res, next) => {
 /**
  * @desc    Delete a listing
  * @route   DELETE /api/listings/:id
- * @access  Private (isAuth)
- *          – Providers: own listings only
- *          – Admin: any listing
+ * @access  Private (isAuth + isAdmin)
+ *          – Admin only (providers cannot delete)
  */
 const deleteListing = async (req, res, next) => {
   try {
@@ -310,14 +309,11 @@ const deleteListing = async (req, res, next) => {
       return res.status(404).json({ success: false, message: 'Listing not found.' });
     }
 
-    // ── Authorization ─────────────────────────────────────────────────────
-    const isOwner = listing.user.toString() === req.user._id.toString();
-    const isAdmin = req.user.role === 'admin';
-
-    if (!isOwner && !isAdmin) {
+    // ── Authorization: admin only ─────────────────────────────────────────
+    if (req.user.role !== 'admin') {
       return res.status(403).json({
         success: false,
-        message: 'You can only delete your own listings.',
+        message: 'Only administrators can delete listings.',
       });
     }
 

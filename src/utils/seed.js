@@ -43,6 +43,12 @@ const USERS = [
     password: 'Provider@1234',
     role:     'provider',
   },
+  {
+    name:     'Haytam',
+    email:    'haytam@gmail.com',
+    password: 'Haytam@1234',
+    role:     'provider',
+  },
 ];
 
 const buildListings = (users) => {
@@ -175,6 +181,7 @@ const seed = async () => {
     console.log('  PROVIDER hassan@gme-auto.ma    / Provider@1234');
     console.log('  PROVIDER rachid@gme-auto.ma    / Provider@1234');
     console.log('  PROVIDER nadia@gme-auto.ma     / Provider@1234');
+    console.log('  PROVIDER haytam@gmail.com      / Haytam@1234');
     console.log('──────────────────────────────────────────────\n');
 
     process.exit(0);

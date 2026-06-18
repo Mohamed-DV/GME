@@ -77,7 +77,7 @@ app.get('/api', (_req, res) => {
         create:     'POST   /api/listings              (isAuth)',
         mine:       'GET    /api/listings/my-listings  (isAuth)',
         update:     'PUT    /api/listings/:id          (isAuth – owner)',
-        delete:     'DELETE /api/listings/:id          (isAuth – owner | admin)',
+        delete:     'DELETE /api/listings/:id          (isAuth + isAdmin)',
         adminAll:   'GET    /api/listings/admin/all    (isAuth + isAdmin)',
       },
     },

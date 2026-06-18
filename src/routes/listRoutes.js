@@ -10,7 +10,7 @@
  *  PRIVATE  – POST /api/listings          → provider creates a listing
  *  PRIVATE  – GET  /api/listings/my-listings → provider sees own listings
  *  PRIVATE  – PUT  /api/listings/:id      → provider updates own listing
- *  PRIVATE  – DELETE /api/listings/:id   → provider deletes own | admin deletes any
+ *  ADMIN    – DELETE /api/listings/:id   → admin deletes any listing
  *
  *  ADMIN    – GET  /api/listings/admin/all → all listings (incl. inactive)
  */
@@ -102,9 +102,9 @@ router.put('/:id', isAuth, updateListing);
 
 /**
  * @route   DELETE /api/listings/:id
- * @desc    Provider: delete own listing | Admin: delete any listing
- * @access  Private
+ * @desc    Admin: delete any listing (providers cannot delete)
+ * @access  Private – Admin only
  */
-router.delete('/:id', isAuth, deleteListing);
+router.delete('/:id', isAuth, isAdmin, deleteListing);
 
 module.exports = router;
